@@ -40,15 +40,6 @@
 <p>Both the model and the controller are local processes, having decided long ago that I would execute nothing in the cloud. Only the view produced (from a combination of model and controller processes) is pushed to the host via git. This eliminates the need for a feature-rich web server on the host, and is therefore ideal for hosting a locally-generated static site. Today I am able to say that after nine years of sustained use of this above set-up, it remains very usable. The code base has remained the same, with lines of code never exceeding more than a few overall, and it is as readable today as I had first found it.</p>
 <p>The only noteworthy maintenance I undertook was in 2019-20, when concerned by the need to <a href="https://www.python.org/doc/sunset-python-2/">phase out python2 code</a>, I sat down to re-factor Chisel to run on python3. I did so <a href="https://github.com/dz/chisel/pull/7/commits/13d3d3ee3b7ede6bd41b962f8abee0ba629578b9" title="2to3 by ckunte · Pull Request #7 · dz/chisel · GitHub">without discernible change</a> in code.</p>
 <p>This is a set of release notes, covering features or updates, from that exercise done a year ago, and split into MVC design pattern.</p>
-<h2>Controller</h2>
-<ul>
-<li>Author’s age is now via a <a href="https://github.com/ckunte/chisel/commit/94a8416d0ffc79981c098ae691f922de046f7fff" title="Add a filter to display author's age">filter</a></li>
-<li>Date is ISO 8601 compliant (new)</li>
-<li>Fenced code markdown extension enabled (new)</li>
-<li>Generator specific config file (new)</li>
-<li>Re-factored to python 3 (new)</li>
-<li>Select contributions sent upstream via pull requests (update)</li>
-</ul>
 <h2>Model</h2>
 <ul>
 <li>Feed templates now in JSON (new)</li>
@@ -68,6 +59,15 @@
 <li>Render math with KaTeX engine (new)</li>
 <li>Snippets re-formatted using black for improved readability (new)</li>
 <li>UTF-8 encoding compliance in both HTML and JSON feed (new)</li>
+</ul>
+<h2>Controller</h2>
+<ul>
+<li>Author’s age is now via a <a href="https://github.com/ckunte/chisel/commit/94a8416d0ffc79981c098ae691f922de046f7fff" title="Add a filter to display author's age">filter</a></li>
+<li>Date is ISO 8601 compliant (new)</li>
+<li>Fenced code markdown extension enabled (new)</li>
+<li>Generator specific config file (new)</li>
+<li>Re-factored to python 3 (new)</li>
+<li>Select contributions sent upstream via pull requests (update)</li>
 </ul>
 <p><img src="/img/links-surf.png" alt="Homepage as seen when viewed via a terminal based browser Links (2026)." /></p>
 <h2>Publishing workflow</h2>
