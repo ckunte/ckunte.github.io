@@ -99,8 +99,12 @@ h2pi:
     @echo &quot;done.&quot;    
 </code></pre>
 <p>I have a fish function that automates this process using <code>entr</code>:</p>
-<pre><code>function chisel
-    ls ~/Sites/notes/*.md | entr make --file=~/Sites/sp.make hom
+<pre><code>function chsl --description 'Run make hom when notes are added or updated'
+    while true
+        set -l files ~/Sites/notes/*.md
+        printf '%s\n' ~/Sites/notes $files | entr -d make --file=$HOME/Sites/sp.make hom
+        test $status -eq 2; or break
+    end
 end
 </code></pre>
 <p>Chisel runs automatically in the background when I save, as can be seen above. When I think my draft is ready, and looks good in preview, I am ready to publish. This is done from the root of my site folder:</p>
