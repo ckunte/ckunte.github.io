@@ -18,7 +18,7 @@
 <h1>Shell buckling</h1>
 <time datetime="2020-11-15T00:55:00Z">15 Nov 2020</time>
 <p>I’ve been evaluating the size of flotation tanks needed to install a large jacket substructure. The circular cylindrical tank sections in my case have a D/t ratio upwards of 300 — too slender and non-compact to withstand severe buckling hazard under stress. Thin walled large tanks such as these are typically reinforced with uniformly-spaced internal ring frame stiffeners. And so I’ve been testing to see what ring frame stiffener spacing would be reasonable to maintain sufficient buckling strength for this tank to perform its job as intended, which is to safely assist in floating, upending and in setting-down the jacket structure on sea-bed.</p>
-<p><img src="/img/lfE_6000x20.svg" alt="Effect of ring frame spacing (l) on the buckling strength of a flotation tank, based on DNV-RP-C202: Buckling strength of shells." /></p>
+<p><img src="/img/lfE-6000x20.svg" alt="Effect of ring frame spacing (l) on the buckling strength of a flotation tank, based on DNV-RP-C202: Buckling strength of shells." /></p>
 <p>For each of the eight hundred ring frame spacing variations, this little script generates elastic buckling strengths for (a) axial stress, (b) bending, (c) torsion and shear force, (d) lateral pressure, and (e) hydrostatic pressure respectively — all in one go. And it powers through this in 1.0s. The bottleneck is not the speed at which it does this but in validating the results I do by hand for one or two unit values.</p>
 <p>Plot code:</p>
 <pre><code class="language-py">#!/usr/bin/env python3

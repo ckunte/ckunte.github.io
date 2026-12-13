@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: Matrices in Excel</title>
+<meta name="description" content="This is elementary, but now that I am using it so often, I thought I’d note it down. Function...">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>Matrices in Excel</h1>
+<time datetime="2007-08-31T22:04:00Z">31 Aug 2007</time>
+<p>This is elementary, but now that I am using it so often, I thought I’d note it down.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MMULT</code></td>
+<td>Matrix multiplication. (For multiplication, number of columns in Matrix 1 should be same as the number of rows in matrix 2.)</td>
+</tr>
+<tr>
+<td><code>MDETERM</code></td>
+<td>Matrix determinant. (Determinants are defined only for square matrices.)</td>
+</tr>
+<tr>
+<td><code>MINVERSE</code></td>
+<td>Matrix inversion. (A matrix has an inverse if and only if it is a square matrix, which has a non-zero determinant.)</td>
+</tr>
+<tr>
+<td><code>TRANSPOSE</code></td>
+<td>Transpose of a matrix.</td>
+</tr>
+</tbody>
+</table>
+<p>For all these to work, preselect a product (or a result) area<sup class="footnote-ref"><a href="#fn-1" id="fnref-1" data-footnote-ref>1</a></sup>, enter the formula in its top-left cell, hold <code>Ctrl</code> and <code>Shift</code>, and press <code>Enter</code>.</p>
+<p>A colleague helped run the matrix on his Matlab license and I finally have a benchmark to compare the results with. Matlab is unsurprisingly consistent in its results.</p>
+<section class="footnotes" data-footnotes>
+<ol>
+<li id="fn-1">
+<p>Product or result area should have the exact number of rows and columns the resulting matrix would be. For results of large matrices, I pre-border the result area, which makes selection of result area on the worksheet easy. <a href="#fnref-1" class="footnote-backref" data-footnote-backref data-footnote-backref-idx="1" aria-label="Back to reference 1">↩</a></p>
+</li>
+</ol>
+</section>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Google Maps in English"
+       href="/2006/maps">Prev</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="Normandy"
+       href="/2010/normandy">Next</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>

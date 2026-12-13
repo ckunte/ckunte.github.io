@@ -36,6 +36,7 @@
 <li><a href="https://gnome.pages.gitlab.gnome.org/gnumeric-web/">gnumeric</a> – a free, open-source spreadsheet application</li>
 <li><a href="https://gnupg.org/">gpg</a> – GNU privacy guard</li>
 <li><a href="https://github.com/ckunte/hk">hk</a> – housekeeping tools</li>
+<li><a href="https://mpv.io/">mpv</a> – a free, open source, and cross-platform media player</li>
 <li><a href="https://github.com/deadpixi/mtm">mtm</a> – micro terminal multiplexer</li>
 <li><a href="https://www.passwordstore.org/">pass</a> – the standard unix password manager</li>
 <li><a href="https://pngquant.org/">pngquant</a> – lossy PNG image compression</li>
@@ -66,7 +67,6 @@
 <li><a href="https://github.com/tpope/vim-surround">vim-surround</a> – add surroundings in pairs</li>
 </ul>
 </li>
-<li><a href="https://www.videolan.org/vlc/">vlc</a> – a free and open source cross-platform multimedia player</li>
 </ul>
 <h2>Backup</h2>
 <pre><code>rsync -auv --delete --exclude-from=$HOME/excl.txt $HOME/ /media/ckunte/pi5b/ckunte/
@@ -77,8 +77,20 @@
 <li><a href="http://web.radio.antennevorarlberg.at/av-2000er/stream/mp3?aggregator=icecastdirectory">Antenne Vorarlberg 2000er Hits</a></li>
 <li><a href="http://web.radio.radiozwickau.de/radiozwickau-tophits/stream/mp3?aggregator=icecastdirectory">Radio Zwickau</a></li>
 <li><a href="http://kathy.torontocast.com:2980/stream">Studio Rock</a></li>
-<li>Sources from <a href="https://www.cliamp.stream/">cliamp</a></li>
 </ul>
+<p>Placing these in a playlist, <code>~/Music/radio.m3u</code>, I run:</p>
+<pre><code>mpv ~/Music/radio.m3u
+</code></pre>
+<p>Next key: <code>shift</code>+<code>.</code>; Prev key: <code>shift</code>+<code>,</code></p>
+<p>Playlist contents:</p>
+<pre><code>#EXTM3U
+#EXTINF:-1,Antenne Vorarlberg - 2000er
+http://web.radio.antennevorarlberg.at/av-2000er/stream/mp3?aggregator=icecastdirectory
+#EXTINF:-1,Radio Zwickau - Top Hits
+http://web.radio.radiozwickau.de/radiozwickau-tophits/stream/mp3?aggregator=icecastdirectory
+#EXTINF:-1,TorontoCast Stream
+http://kathy.torontocast.com:2980/stream
+</code></pre>
 <h2>Windows</h2>
 <ul>
 <li><a href="https://calca.io">Calca</a> – symbolic calculator</li>

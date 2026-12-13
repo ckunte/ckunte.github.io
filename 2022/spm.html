@@ -19,7 +19,7 @@
 <time datetime="2022-02-05T17:00:00Z">5 Feb 2022</time>
 <p><em>In 2024 I switched to <a href="https://www.passwordstore.org" title="pass -- the standard unix password manager">pass</a> when I switched from MacOS to <a href="/2024/pi5" title="The daily driver">Raspberry Pi 5</a> as my daily driver.</em></p>
 <hr />
-<p>I have been thinking about <a href="https://www.passwordstore.org" title="pass -- the standard unix password manager">pass</a> by Jason A. Donenfeld of <a href="https://www.wireguard.com/">WireGuard</a> fame for a while. Inspired by its elegance, simplicity and structure, but concerned by my own lack of rigour in managing GPG keys for vault security, I chose to roll my own, but without compromising security or usability.</p>
+<p>I have been thinking about <a href="https://www.passwordstore.org" title="pass -- the standard unix password manager">pass</a> by Jason Donenfeld of <a href="https://www.wireguard.com/">WireGuard</a> fame for a while. Inspired by its elegance, simplicity and structure, but concerned by my own lack of rigour in managing GPG keys for vault security, I chose to roll my own, but without compromising security or usability.</p>
 <p>spm is simply an encrypted, mountable volume that contains a passwords-list in a plain-text file. The passwords-list file is a free-format. To enable better querying, I have chosen the following structure — a four-line block (and each block is separated by a single empty line. See an example (for demo purposes) below:</p>
 <pre><code># Telstra
 user (or num): my_unique_username

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: Experiment</title>
+<meta name="description" content="Our notebook’s hard drive failed last week, rendering the only computer in the house that wife...">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>Experiment</h1>
+<time datetime="2004-03-04T23:30:00Z">4 Mar 2004</time>
+<p>Our notebook’s hard drive failed last week, rendering the only computer in the house that wife and I both share unusable. And we realised we couldn’t afford another at short notice.</p>
+<p>Except for the hard drive, the system was OK. So, time for plan B: if I could somehow get it to recognise a USB storage, then we’d get it back. I fished for a linux CD I was trying out to see if I could get persistence. After a couple hours, sweet success!</p>
+<p><a href="http://knoppix.net/">Knoppix</a> is an interesting project. It resurrected our crippled computer. Now that the hard drive is dead, I boot it via a CD and use a tiny 128 MB USB drive to save work. This appears to work fine. The only problem with live CD is that the set preferences are not persistent. I overcame this issue by saving my customisations to the USB drive, and run this following instead at Knoppix’s every next boot prompt:</p>
+<pre><code>Boot: knoppix myconf=scan 
+</code></pre>
+<p>This then scans for <code>knoppix.sh</code>, which is a saved preferences file for the Knoppix environment (incl. desktop background, theme, network, xDSL info, etc.) on a USB drive or an external hard drive so that preferences need not be set after every boot.</p>
+<p>I never thought this nifty little CD-bootable version of debian linux would come in handy. Working on Knoppix has been easy, even for my wife, who has never used any flavour of <a href="http://en.wikipedia.org/wiki/Linux">linux</a> before. The only thing I don’t have right now is the voluminous hard drive space. On Monday, I thought I wouldn’t last long; now I’m just happy that this works.</p>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Home"
+       href="/">Home</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="Tide"
+       href="/2006/tide">Next</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>

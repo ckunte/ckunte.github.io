@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: Logarithms</title>
+<meta name="description" content="My daughter, who is in year 10, came to me with this problem, which she said she’s expected to...">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>Logarithms</h1>
+<time datetime="2014-11-22T22:42:00Z">22 Nov 2014</time>
+<p>My daughter, who is in year 10, came to me with this problem, which she said she’s expected to solve using logarithms:</p>
+<pre><code>3^x + 10 = 2 * 3^(x + 1)
+</code></pre>
+<p>I am conditioned to plain algebra, and because logarithms play by different rules (a method that converts difficult multiplication and division problems into addition and subtraction problems using tables of logarithms), I find them unfamiliar to get my head around complex expressions. The other problem is that I have also forgotten logarithms conveniently, because why not, I’ve never used slide rules, and I’ve got calculators and computers that I do not find multiplication problems difficult anymore. Or do I?</p>
+<p>After numerous run-ins in expanding the above expression into solvable bits, rearranging LHS and RHS, I thought we’d need to know the answer first. I punched the above expression, and <a href="http://calca.io/" title="Calca - The Text Editor that Loves Math">Calca</a> spit the answer out just like that. (Just be aware that in a quadratic equation with two solutions, Calca reports only the positive value.)</p>
+<pre><code>3^x + 10 = 2 * 3^(x + 1)
+x =&gt; 0.6309
+</code></pre>
+<p>As I realized, this turned out to be an exercise in humility in which it was my daughter that finally came up with a solution, and she then taught me how to. First, she split the equation (notably the power part of the RHS) as below:</p>
+<pre><code>3^x + 10 = 2 * (3^x * 3)
+</code></pre>
+<p>The question suggested using suitable substitution. So, here’s a clever substitution she used:</p>
+<pre><code>3^x = a
+</code></pre>
+<p>Using it in the expression, she came up with the following:</p>
+<pre><code>a + 10 = 2 * a * 3
+    10 = 6a - a
+     a = 2 
+</code></pre>
+<p>Substituting the value of <em>a</em> back, she got this:</p>
+<pre><code>3^x = 2
+</code></pre>
+<p>Now using the first rule of logarithms:</p>
+<pre><code>x = log(2, 3) # in terms of log(value, base)
+  = 0.6309
+</code></pre>
+<p>To get a value of log to the base 3 in the last part, she had to use a scientific calculator, since we do not have log tables.</p>
+<p>Part of the difficulty dealing with the problem above was because it’s an expression that also has addition in it, while according to the simple definition (I am repeating myself here), logarithms transform multiplication and division problems into addition and subtraction problems. But the rules do not address how to deal with a mixture of these expressions. So, the best way to deal with these is to reduce the problem via plain algebra to simpler expressions first containing only multiplication and division, and then employ logarithms to the problem.</p>
+<p>As to the last part of problem, I realize, log to <em>any</em> base (3 in our case), for computational simplicity, and because built-in calculators within our computers do not have the <em>any</em> base option, the above may also be rewritten as:</p>
+<pre><code>x = log(2, 3)
+  = log(2, 10) / log (3, 10)
+  = 0.6309
+</code></pre>
+<p>The common base can be anything. (Those with calculators would find it convenient to use a common base of 2, e, or 10). The answer would be the same. For instance,</p>
+<pre><code>x = log(2, e) / log(3, e)        
+  = 0.6309
+</code></pre>
+<!-- raw HTML omitted -->
+<p>Here’s the curve, and a graphical check — notice the intersection of the curve on x axis. That’s our answer found above.</p>
+<hr />
+<h3>Another log problem (Aug 21, 16)</h3>
+<p>We have another log problem to solve, and this one looks complicated — using the convention <code>log(value, base)</code>:</p>
+<pre><code>log(24, 2) / log(2, 96) = log(2, 192) / log(2, 12)
+</code></pre>
+<p>Deducing logarithms in parts works best, and so, let’s just do that first.</p>
+<pre><code>log(24, 2) = log(2, 2) + log(12, 2)
+           = 1 + log(12, 2)
+
+log(2, 96) = log(2, 2) / log(96, 2)
+           = inv(log(2^3, 2) + log(12, 2))
+           = inv(3 * log(2, 2) + log(12, 2))
+           = inv(3 + log(12, 2))
+</code></pre>
+<p>where,</p>
+<pre><code>  log(b, b) = 1 
+</code></pre>
+<p>Therefore,</p>
+<pre><code>  log(2, 2) = 1
+
+log(192, 2) = log(2^4, 2) + log(12, 2)
+            = 4 * log(2, 2) + log(12, 2)
+            = 4 + log(12, 2)
+
+ log(2, 12) = log(2, 2) / log(12, 2)
+            = inv(log(12, 2))
+</code></pre>
+<p>Assembling all these together, our original equation becomes:</p>
+<pre><code>(1 + log(12, 2)) / inv(3 + log(12, 2)) - (4 + log(12, 2)) / inv(log(12, 2))
+</code></pre>
+<p>“There’s always substitution,” says my daughter — one that makes it somewhat easier to switch to proper algebra. So, we substitute:</p>
+<pre><code>log(12, 2) = x
+</code></pre>
+<p>Our equation now becomes:</p>
+<pre><code>= (1 + x) / inv(3 + x) - (4 + x) / inv(x)
+= (1 + x) * (3 + x) - x * (4 + x)
+= 3 + x + 3x + x^2 - 4x - x^2
+= 3 + x - x
+= 3
+</code></pre>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Lighthouse tech."
+       href="/2014/lighthouse">Prev</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="Basic"
+       href="/2015/basic">Next</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>

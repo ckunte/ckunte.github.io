@@ -23,7 +23,7 @@
 <p><img src="/img/2024-pi5-2.png" alt="Evince showing a link preview." /></p>
 <p>It’s been running for days now, and needs some ventilation. The portability of this Pi I can get used to. There is also <a href="https://www.raspberrypi.com/news/raspberry-pi-connect/">Connect</a> as a service, which is interesting. The backup is as simple as copying the entire volume to an external one via the <em>SD Card Copier</em>, which has no trouble doing it from M.2 SSD to an external SSD either.</p>
 <p>It is refreshing to have a simple, minimalist, usable interface without fluff, walled garden annoyances, with the freedom to setup, install, and have a system that is just sufficient and nothing more.<sup class="footnote-ref"><a href="#fn-1" id="fnref-1" data-footnote-ref>1</a></sup></p>
-<h2>Custom keyboard shortcuts</h2>
+<p><em>Custom keyboard shortcuts</em></p>
 <p>There are a bunch of <a href="https://github.com/gnmearacaun/RasPiOS-labwc/blob/main/rc.xml">defaults in labwc</a>, which Raspberry Pi OS adopted late last year, and it took me a while to figure this out, and on how to add custom keyboard shortcuts for some basic things like starting an application, e.g., Chromium with, say, <code>Ctrl</code> <code>Alt</code> <code>c</code>, and lock screen with, say, <code>Ctrl</code> <code>Alt</code> <code>l</code>. (A couple of defaults I use the most is the window snapping to either left, right, or full screen. These can be done with <code>Super</code> <code>&lt;-</code>, <code>Super</code> <code>-&gt;</code>, or <code>Super</code> <code>a</code>; where <code>Super</code> is either <code>Win</code> or <code>Cmd</code> key depending on the keyboard.) Add the keyboard section and key binds to <code>$HOME/.config/labwc/rc.xml</code> within the <code>openbox_config</code> open and close tags. (Ensure they do not clash with the defaults.)</p>
 <p>Custom keyboard shortcuts setup:</p>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot;?&gt;
@@ -69,7 +69,7 @@
 <li>Screen-saving is buggy; need exiting UI via right-click to get back</li>
 <li>MS Teams (web) won’t pick up webcam or headset attached</li>
 </ul>
-<h2>HiDPI scaling</h2>
+<p><em>HiDPI scaling</em></p>
 <p><em>Debian Trixie (Oct 2025):</em> This version improves the desktop experience with a few nice touches to the UI. For the longest time since making Pi 5 my daily driver, I struggled with the grainy 1080p monitor that I had to pair it with, since I could not make my Thunderbolt only LG Ultrafine 24-inch 4K monitor. With Trixie and whatever Raspberry Pi team is doing in the background, it seems to work with this monitor. There’s still no scaling-related GUI within the OS, but it seems to work with the following added to <code>~/.config/labwc/autostart</code>, where the HDMI-A-I port is the one nearest to USB-C power port,<sup class="footnote-ref"><a href="#fn-2" id="fnref-2" data-footnote-ref>2</a></sup> I’ve plugged the cable to:</p>
 <pre><code class="language-sh">wlr-randr --output HDMI-A-1 --scale 2.0 &amp;
 </code></pre>
@@ -77,7 +77,7 @@
 <p><em>2025-11-15:</em> The wait wasn’t long. <a href="https://forums.raspberrypi.com/viewtopic.php?p=2347721&amp;hilit=scaling#p2347721">Setting for scaling is available in the beta channel</a> via <em>raspi-config</em>.<sup class="footnote-ref"><a href="#fn-3" id="fnref-3" data-footnote-ref>3</a></sup> I did, and my LG UltraFine 24-inch now scales well, and it is comfortable to use again.</p>
 <p><img src="/img/pi5-scaling-trixie-beta.png" alt="Raspberry Pi OS now has scaling setting, which is useful for 4K monitors like mine e.g., LG UltraFine 4K 24-in." /></p>
 <p>And on a 1080p monitor, the panel enables 1.5× setting option, thus making grainy screen text a thing of the past.</p>
-<h2>Workspaces</h2>
+<p><em>Workspaces</em></p>
 <p>The Pi OS does not reveal setting-up Workspaces by default from within its GUI; that’s not to say the feature does not exist. It needs setting-up via the rc.xml (labwc) configuration file. In rc.xml, e.g., I’ve set up three workspaces, which can be navigated to via <code>Super</code> <code>j</code> (left workspace), and <code>Super</code> <code>k</code> (right workspace). I can also send a particular app to, e.g., workspace 1 with <code>Shift</code> <code>Super</code> <code>1</code>.</p>
 <p><img src="/img/workspaces.png" alt="Screenshot of workspaces" /></p>
 <p>Workspace setup:</p>
@@ -123,7 +123,7 @@
 
 &lt;/openbox_config&gt;
 </code></pre>
-<h2>TTY to GUI</h2>
+<p><em>TTY to GUI</em></p>
 <p>If I lock-screen and turn-off the monitor, and get back to it after a while, the monitor refuses to load Pi OS GUI and instead shows a blank screen, I’ve had to right-click and select Terminal (same as <code>Ctrl</code> <code>Alt</code> <code>F2</code>), and it drops you straight into a TTY terminal login. I’ve had to login at this terminal, and then invoke GUI with <code>labwc-pi</code>.<sup class="footnote-ref"><a href="#fn-4" id="fnref-4" data-footnote-ref>4</a></sup> See also <a href="/2026/flaky-gui">Flaky GUI</a>.</p>
 <section class="footnotes" data-footnotes>
 <ol>

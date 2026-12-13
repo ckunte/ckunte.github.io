@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: Pest control</title>
+<meta name="description" content="The germination of systems for tracking users on the net continues unabated. In the article, I’m...">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>Pest control</h1>
+<time datetime="2013-06-10T22:05:00Z">10 Jun 2013</time>
+<p>The germination of systems for tracking users on the net continues unabated. In the article, <em><a href="http://www.theatlantic.com/technology/archive/2012/02/im-being-followed-how-google-151-and-104-other-companies-151-are-tracking-me-on-the-web/253758/">I’m being followed</a></em>, <em>The Atlantic</em> offers a flavour of the invisible activity that’s happening underneath every site as one visits. Employing a combination of cookies, asynchronously loading client-side scripts, and unsuspecting domains, every move, click, attention, and every user interest is tracked without consent, shame, or guilt. It is the price of the free. It’s one thing though to let companies a certain amount of information when one <em>does</em> use their services, and entirely another when companies <a href="http://www.firstpost.com/tech/facebook-finally-admits-to-tracking-non-users-133684.html">track</a> those that are not even their users.</p>
+<p>So it’s time for some pest control. And the only way I know how is by adding domain names to a blocklist in <code>/etc/hosts</code>. When mapped to <code>0.0.0.0</code> or <code>::1</code> — as shown in a typical example below, the computer does not request these resources.</p>
+<pre><code># Example of an IPv4 block
+0.0.0.0 somesite.ext
+#
+# Example of an IPv6 block
+::1 somesite.ext
+</code></pre>
+<p>For example, here’s how I block facebook on my computer:</p>
+<pre><code># IPv4
+0.0.0.0 facebook.com
+0.0.0.0 www.facebook.com
+0.0.0.0 facebook.net
+0.0.0.0 www.facebook.net
+0.0.0.0 fbcdn.com
+0.0.0.0 www.fbcdn.com
+0.0.0.0 fbcdn.net
+0.0.0.0 www.fbcdn.net
+0.0.0.0 login.facebook.com
+0.0.0.0 www.login.facebook.com
+0.0.0.0 static.ak.connect.facebook.com
+0.0.0.0 static.ak.fbcdn.net
+0.0.0.0 connect.facebook.net
+0.0.0.0 www.connect.facebook.net
+0.0.0.0 apps.facebook.com
+# IPv6
+::1 facebook.com
+::1 www.facebook.com
+::1 facebook.net
+::1 www.facebook.net
+::1 fbcdn.com
+::1 www.fbcdn.com
+::1 fbcdn.net
+::1 www.fbcdn.net
+::1 login.facebook.com
+::1 www.login.facebook.com
+::1 static.ak.connect.facebook.com
+::1 static.ak.fbcdn.net
+::1 connect.facebook.net
+::1 www.connect.facebook.net
+::1 apps.facebook.com
+</code></pre>
+<p>All this is easier said than done, of course, because the <code>hosts</code> file’s structure is too simple (in that it does not accept wild cards, which I find frustrating!) and domain vectors far too many to keep a count of, which makes this a long list of domains to block. But thanks to Dan Pollock for this <a href="http://someonewhocares.org/hosts/">comprehensive file</a>, I can now keep trackers, trojans, ads, stats, and a fair bit of internet’s underbelly from loading up on my computer.</p>
+<p>Note that this above method of blocking is unfortunately not possible on iOS devices; the only thing one can do is to turn javascript and cookies off (and only selectively choose to enable for a given session), both of which would break some sites, aside from usability issues.</p>
+<p>The best way though is I periodically run this script to keep my <code>/etc/hosts</code> files up to speed like this:</p>
+<pre><code>#!/usr/bin/env bash
+curl -s https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling-porn-social/hosts | sed 's/^||//' &gt; /etc/hosts
+sed -i -e 's/127.0.0.1 localhost/127.0.0.1 localhost log.lo ckunte.lo home.lo test.lo/g' /etc/hosts
+sed -i -e 's/127.0.0.1 localhost log.lo ckunte.lo home.lo test.lo.localdomain/127.0.0.1 localhost.localdomain/g' /etc/hosts
+</code></pre>
+<p><em>Pi-hole (2018)</em></p>
+<p>I armed my LAN with <a href="https://pi-hole.net/" title="Pi-hole: A black hole for Internet advertisements">pi-hole</a>, and routed to pass traffic through it. This thing now silently nukes all the unwanted (ads, trackers, malware, et al.) saving bandwidth, resulting in a cleaner, seamless private browsing and reading experience across all devices, including within apps. Best part is that it’s got REGEX and wild-card support for blocking domains. We’re finally talking bows and arrows here, and it’s about time too!</p>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Auto pair underscores and backticks"
+       href="/2013/autopair">Prev</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="Tow"
+       href="/2013/tow">Next</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>

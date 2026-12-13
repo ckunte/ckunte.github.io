@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: OS X on USB drive</title>
+<meta name="description" content="Maintaining hardware, the women in our lives have assumed, is a man’s job. So, just when the...">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>OS X on USB drive</h1>
+<time datetime="2014-07-27T22:30:00Z">27 Jul 2014</time>
+<p>Maintaining hardware, the women in our lives have assumed, is a man’s job. So, just when the handyman (i.e., I) took hands off maintaining the family iMac was when things started going south. It was barely a day after a full sync backup of <code>Users</code> folder to an external FAT drive — no time to fuss around with permissions crap, and since SuperDuper! decided it couldn’t/wouldn’t (I don’t care) do this job; I am <em>so not</em> kidding! — that the hard drive failed completely. No recovery volume, and no primary volume. Lost NVAlt notes, kiddy journals in Day One, et al.</p>
+<p>I installed OS X via the internet recovery, not knowing it was the hard drive, since Disk Utility gave the drive a clean chit, and it failed again the very next day. The boot would take 5 h. My wife actually turned the iMac on, and for her dogged loyalty decided to wait for 5 h just to print something, when I had already pulled out our backup computer running <a href="http://elementaryos.org">Elementary OS</a> that literally boots in 5 s and ready for use on a 2 GB Intel <em>Atom</em> D525 Processor — for heaven’s sake! (The iMac has 8GB and is Core i5 2.x something; for the household work, this is my new measure of efficiency — By putting processor speed against hard drive performance, it should be obvious that I am ranting because they are not comparable; just venting.)</p>
+<p>I called up a local authorised reseller, who also provides some sort of unofficial Genius support, and this is the conversation I had on the phone:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Chat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Me</td>
+<td>Hello. Hi, could you connect me to the service please, I have an issue with my iMac?</td>
+</tr>
+<tr>
+<td>Operator</td>
+<td>Hold on</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Yes?</td>
+</tr>
+<tr>
+<td>Me</td>
+<td>Hi. I am having booting issues with my 27” iMac (Mid 2010). It takes a long time to start. I’ve already formatted the drive, and reinstalled OS X afresh. The problem persists.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>You’ll have to bring it in, and we’ll take a look.</td>
+</tr>
+<tr>
+<td>Me</td>
+<td>If in case it is the hard drive, would you be able to replace the normal hard drive with an SSD?</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>No. We look at it first, get the serial of the component and order the same again. It will take two weeks to place the order.</td>
+</tr>
+<tr>
+<td>Me</td>
+<td>Not even if I am willing to pay for an SSD?</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Me</td>
+<td>I see; OK, thank you.</td>
+</tr>
+</tbody>
+</table>
+<p>At this point, I was about to trash the iMac, power it down, and leave it near the trash can, when I decided to have one last go to see if this thing could be powered by a USB powered external hard drive as its primary volume.</p>
+<ol>
+<li>Initiated Recovery with Cmd + R upon the boot sound — holding it until the system entered a recovery mode.</li>
+<li>The recovery mode then downloaded OS X Basic system to perform necessary disk operations.</li>
+<li>I attached an external hard drive and followed <a href="http://support.apple.com/kb/HT5911" title="OS X: Installing OS X on an external volume">these instructions</a>.</li>
+<li>Further, I also formatted the internal problematic hard drive to FAT, so the iMac wouldn’t mistake it every time as the first drive to boot from.</li>
+<li>Once installed, the iMac now automatically boots from the external drive.</li>
+</ol>
+<p>It’s been five days since, without fuss, and it’s working more or less as it has been for the last four years.</p>
+<p>One immediate conclusion I can draw from this experience is that no system is immune to failures of the hard drive — they are never built to last longer than five years on average, especially the spindle-platter-head types. (My first laptop died of a hard drive failure. Windows could not run on a USB, and <a href="/2004/experiment">linux bought me time</a> when I could not afford a new computer.) The other and perhaps more interesting conclusion is that OS X, like linux, supports running the OS from an external hard drive, which it should be noted, without the need for any hacks (even <a href="http://support.apple.com/kb/HT5911" title="OS X: Installing OS X on an external volume">supported officially</a>), which Windows is incapable of. <a href="http://www.ee.ryerson.ca/~elf/hack/recovery.html" title="Unix Recovery Legend">The beauty of OS</a> on a stick or an external drive is often understated. Pull it out of one system and connect it to another, and the OS effortlessly remaps the new hardware, and preps it ready for you to use. That’s only possible with modular operating systems like linux or BSD upon which OS X is built.</p>
+<p>My real complaint with <a href="http://www.appple.com/">Apple</a> is that with Genius support not universally available, making computer’s hardware — especially integrated desktops like the iMac, where there’s an incentive to keep the computer longer for its well functioning large screen, and most of other good parts — inaccessible for replacement without special tools (that are not easily available) is really a bummer. This is perhaps a legacy of preventing hacks from Apple’s early days — Jobs’s hands-off-the-internals finger to the user. It has run its course; these days the people who really want to try doing this are largely doing it not to tinker with the hardware, but for economic, speed, and to a lesser extent, environmental reasons.<sup class="footnote-ref"><a href="#fn-1" id="fnref-1" data-footnote-ref>1</a></sup> So, I think new hardware casing design should allow easy upgrade of parts like RAM, and hard drives — at least in large computers that cannot be easily hauled to the shop, and for people that do not want to get rid of computers they love just because of the commonly failing component like the hard drive. (I have rarely heard of parts other than the hard drive that is most consistent in failures.)</p>
+<p><em>Update:</em> I am still thinking of a <a href="https://www.ifixit.com/Guide/iMac+Intel+27-Inch+EMC+2390+Hard+Drive+Replacement/8919" title="iFixit: iMac Intel 27 inch EMC 2390 Hard Drive Replacement">permanent solution</a> to the problem, i.e., replace the HDD with an SSD, but the model we have appears to be wired to heat sensor, and if I am not careful, I might end up unleashing the iMac’s fan at full speed, and the resulting noise. Reading about the fan issue on the web, I saw some are using a software method to control the fan, notably <a href="http://exirion.net/ssdfanctrl/">ssdfanctrl</a>, while there’s one example using a <a href="https://www.sandboxgeneral.com/?p=677" title="SandboxGeneral: iMac Temperature Sensor Dummy Load">dummy controller board</a> to overcome the problem.</p>
+<p><em>Update 2:</em> I got help to replace the internal hard drive with an SSD. The local help basically took out the DVD drive, and used an adapter to slot in the SSD. Now, we have no DVD drive. The SSD being 2.5” would not fit in to the existing hard drive slot, and hence this solution. The last bit was to check if <a href="http://computers.tutsplus.com/tutorials/how-to-check-and-enable-trim-on-a-mac-ssd--mac-60738" title="How to Check and Enable TRIM on a Mac SSD - Tuts+ Computer Skills Tutorial">TRIM was enabled</a> (for better garbage collection). It was not, so I downloaded a free tool called TRIM enabler to turn it on.</p>
+<section class="footnotes" data-footnotes>
+<ol>
+<li id="fn-1">
+<p>There are better avenues these days for idling. So, the person looking for the right set of screw drivers instead of browsing facebook is <em>really</em> looking to solve his or her problem. <a href="#fnref-1" class="footnote-backref" data-footnote-backref data-footnote-backref-idx="1" aria-label="Back to reference 1">↩</a></p>
+</li>
+</ol>
+</section>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Tow"
+       href="/2013/tow">Prev</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="S-N curves"
+       href="/2014/sn-curves">Next</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>

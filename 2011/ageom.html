@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: Analytical geometry</title>
+<meta name="description" content="I don’t remember the academic year I was in when I learnt coordinate geometry. Best guess: high...">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>Analytical geometry</h1>
+<time datetime="2011-04-06T20:20:00Z">6 Apr 2011</time>
+<p>I don’t remember the academic year I was in when I learnt coordinate geometry. Best guess: high school. So, I was surprised to see an objective type problem listed in my older daughter’s Math school work. The problem is as follows:</p>
+<blockquote>
+<p>A line has three points: A (2, 8), B (x, y), and C (14, 12). AB:BC is 3:1. Find the coordinates of B.</p>
+</blockquote>
+<p>But let me back up a bit before diving in. One of the things we found difficult to digest, when we arrived here in NL four years ago, was the school work. Children did all their work in school, and there was generally no work sent home, and there was no homework. This was fine.<sup class="footnote-ref"><a href="#fn-1" id="fnref-1" data-footnote-ref>1</a></sup> But what bothered us was the lack of a detailed syllabus.</p>
+<p>School curriculum is designed to learn, do things hands-on, with logic, and digest things at a slower pace in earlier years.<sup class="footnote-ref"><a href="#fn-2" id="fnref-2" data-footnote-ref>2</a></sup> Then, on a reasonably firm grounding, they change gears. This has indeed helped children get a good grasp of what they learn.</p>
+<p>Coming back to the problem, we are not sure about the Math syllabus in detail, or expected level of understanding for her age. It sounded odd; and we’re not ruling out the possibility of the school testing children to gauge their natural problem-solving ability, whether or not they’ve been taught to solve it.</p>
+<p>Wife was busy yesterday, so she suggested I help solve the problem our daughter had been struggling with. I took a piece of paper and started. A long pause, almost to the point that I’m sure kiddo thought I did not know how to. Then to make matters worse, I started talking at a level where she found it hard to understand, making her irritable.</p>
+<p>Now, there are at least two ways to solve this problem.</p>
+<p><em>Method One: Using the rule of three</em></p>
+<p><img src="/img/coord1.png" alt="Coordinate geometry using the rule of three" /></p>
+<!-- raw HTML omitted -->
+<p>Using ratio and proportions:</p>
+<pre><code>(4 portions / 12) = (3 portions / a)
+                a = 12 * (3 / 4)
+                a = 9
+</code></pre>
+<p>Similarly,</p>
+<pre><code>(4 portions / 4) = (3 portions / b)
+               b = 4 * (3 / 4)
+               b = 3
+</code></pre>
+<p>The coordinates of point B therefore are as follow:</p>
+<pre><code>x = 2 + a = 11
+y = 8 + b = 11
+</code></pre>
+<p><em>Method Two: Using Pythagoras’ theorem</em></p>
+<pre><code>sqrt(12**2 + 4**2) = 12.65
+                AB = (3 / 4) * 12.65 = 9.49
+</code></pre>
+<p>Projection of AB on X-axis:</p>
+<pre><code>sqrt(9.49**2 - 9**2) = 3
+                   x = 2 + 9 = 11
+                   y = 8 + 3 = 11
+</code></pre>
+<p><em>Method Three: Pythagoras’ theorem + trigonometry</em></p>
+<pre><code>sqrt(12**2 + 4**2) = 12.65
+                AB = (3 / 4) * 12.65 = 9.49
+                BC = (1 / 4) * 12.65 = 3.16
+             theta = tan(4 / 12)     = 18.43 deg
+</code></pre>
+<p>Projection of AB on X-axis:</p>
+<pre><code>9.49 * cos(18.43) = 9
+</code></pre>
+<p>Projection of AB on Y-axis:</p>
+<pre><code>9.49 * sin(18.4) = 3
+</code></pre>
+<p>The coordinates of B can then be computed as:</p>
+<pre><code>x = 2 + 9 = 11
+y = 8 + 3 = 11
+</code></pre>
+<p><em>Method Four: Ratio and slope</em></p>
+<p>This is an extension of method 1, but for finding the ordinate, we make use of the slope of line:</p>
+<p>First, using ratio and proportions — as in Method 1, find a:</p>
+<pre><code>(4 portions / 12) = (3 portions / a)
+                a = 12 * (3 / 4)
+                a = 9
+        x = 2 + a = 11
+</code></pre>
+<p>Then, find the slope (m) of line using available coordinates:</p>
+<pre><code>m = (y2 - y1) / (x2 - x1)
+m = (12 - 8) / (14 - 2)
+m = 4 / 12
+</code></pre>
+<p>Now, to find the value of b, we use the equation of a straight line:</p>
+<pre><code>y = m * a + c
+  = (4 / 12) * 9 + 8
+  = (4 / 4) * 3 + 8
+  = 3 + 8
+  = 11
+</code></pre>
+<p>But none of them simple enough to be solved in mind for an objective type question. Kiddo hasn’t heard about <a href="http://en.wikipedia.org/wiki/Pythagoras">Pythagoras</a> yet, and <a href="http://en.wikipedia.org/wiki/Trigonometry">trigonometry</a> is still greek to her. So we went with the first one, which interestingly is also the simplest of the three.</p>
+<p>It took me a couple runs to get her on the same page I was on — very reasonable I think for her age. We then did a few of graphical proof-checks using Excel — like changing the coordinates of point B and see if the line was still straight. I also got wife to proof-read my solution (she’s the resident math pro) to see if she knew a simpler way. But she also agreed the solution couldn’t be any simpler.</p>
+<p>Later, wife and I lay awake at night thinking if there was indeed a simpler way, whether we were unnecessarily complicating things, and wondered if we could solve it without putting pencil to paper. We dozed off at a point when we agreed that we could simply cheat the thought process and avoid reaching for a pencil specifically for this problem:</p>
+<ul>
+<li>Total portions the line is made up of from A to C is 4.</li>
+<li>3 portions of the projected horizontal length of 12 is 9. Add 2. Result: x = 11.</li>
+<li>3 portions of projected vertical length of 4 is 3. Add 8. Result: y = 11.</li>
+</ul>
+<p>The last bit of the itch is to check with the teacher to see if we get to learn something new.</p>
+<section class="footnotes" data-footnotes>
+<ol>
+<li id="fn-1">
+<p>This is how wife and I grew up too, even if we are painfully aware of how things back home have changed dramatically over the years. <a href="#fnref-1" class="footnote-backref" data-footnote-backref data-footnote-backref-idx="1" aria-label="Back to reference 1">↩</a></p>
+</li>
+<li id="fn-2">
+<p>Generally no child is left behind, or penalized by the open competitive grading system, a widely practiced method in a large number of countries. The open competitive system works best for top performers in class, while demoralizing the rest to the point some children just give up out of peer and parent pressure. Salman Khan, in his <a href="http://www.ted.com/talks/salman_khan_let_s_use_video_to_reinvent_education.html">TED talk</a>, best illustrates some of its flaws. <a href="#fnref-2" class="footnote-backref" data-footnote-backref data-footnote-backref-idx="2" aria-label="Back to reference 2">↩</a></p>
+</li>
+</ol>
+</section>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Summer"
+       href="/2010/summer">Prev</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="Agora"
+       href="/2011/agora">Next</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>
