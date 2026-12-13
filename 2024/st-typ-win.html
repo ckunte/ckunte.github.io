@@ -26,17 +26,23 @@
 </li>
 <li>
 <p>Unzip both into, say, a <code>misc</code> folder. An example of executable file path:</p>
-<pre><code> C:\Users\%USERNAME%\misc\st
- C:\Users\%USERNAME%\misc\typst
+<pre><code> %USERPROFILE%\misc\st
+ %USERPROFILE%\misc\typst
 </code></pre>
 </li>
 <li>
 <p>Write a custom build file for Sublime Text, <code>Typst-win.sublime-build</code>, with the following content in it, and park it under <em>Preferences → Browse Packages → User</em>:</p>
-<pre><code> {   
- &quot;shell_cmd&quot; : &quot;typst compile \&quot;$file_name\&quot;&quot;,
- &quot;selector&quot; : &quot;source.typ&quot;,
- &quot;path&quot; : &quot;C:\\Users\\%USERNAME%\\misc\\typst;$path&quot;,
- &quot;working_dir&quot; : &quot;$file_path&quot;
+<pre><code> {
+   &quot;shell_cmd&quot;: &quot;\&quot;%USERPROFILE%\\misc\\typst\\typst.exe\&quot; compile \&quot;$file_name\&quot;&quot;,
+   &quot;selector&quot;: &quot;source.typst&quot;,
+   &quot;working_dir&quot;: &quot;$file_path&quot;
+ }
+</code></pre>
+<p>Alternately, to ignore system fonts and instead point to a folder with custom fonts, <code>shell_cmd</code> may be re-written as follows:</p>
+<pre><code> {
+   &quot;shell_cmd&quot;: &quot;\&quot;%USERPROFILE%\\misc\\typst\\typst.exe\&quot; compile --ignore-system-fonts --font-path=\&quot;%USERPROFILE%\\misc\\fonts\&quot; \&quot;$file_name\&quot;&quot;,
+   &quot;selector&quot;: &quot;source.typst&quot;,
+   &quot;working_dir&quot;: &quot;$file_path&quot;
  }
 </code></pre>
 </li>
