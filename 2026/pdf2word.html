@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: Batch PDF to Word converter</title>
+<meta name="description" content="Earlier this year, I had three days left in my seconded assignment, when the client said they...">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>Batch PDF to Word converter</h1>
+<time datetime="2026-12-26T23:15:00Z">26 Dec 2026</time>
+<p>Earlier this year, I had three days left in my <a href="/2026/bom-diff">seconded assignment</a>, when the client said they also needed native Word files along with the PDF files. I’d spent over six months using Typst to generate PDF files, and I needed a smarter way to convert over 200 scope sheets in PDF to Word files. Switching gears, I came up with this script, which produced the native files flawlessly using Word’s built-in feature.</p>
+<pre><code class="language-py">#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+# PDF to Word converter
+# 2026 C Kunte
+
+import win32com.client
+import os
+
+def batch_convert_pdf_to_word(folder_path):
+    # Ensure the path is absolute
+    folder_path = os.path.abspath(folder_path)
+    
+    # Initialize Word
+    word = win32com.client.Dispatch(&quot;Word.Application&quot;)
+    word.Visible = False
+
+    # Get a list of all PDF files in the folder
+    files = [f for f in os.listdir(folder_path) if f.lower().endswith('.pdf')]
+    
+    if not files:
+        print(&quot;No PDF files found in the specified directory.&quot;)
+        word.Quit()
+        return
+
+    print(f&quot;Found {len(files)} files. Starting conversion...\n&quot;)
+
+    for filename in files:
+        pdf_path = os.path.join(folder_path, filename)
+        # Create the output filename by swapping extension to .docx
+        word_filename = os.path.splitext(filename)[0] + &quot;.docx&quot;
+        word_path = os.path.join(folder_path, word_filename)
+
+        try:
+            print(f&quot;Converting: {filename}...&quot;)
+            
+            # Open PDF
+            doc = word.Documents.Open(pdf_path)
+            
+            # Save as Word (.docx is format 16)
+            doc.SaveAs2(word_path, FileFormat=16)
+            doc.Close()
+            
+            print(f&quot;Done: {word_filename}&quot;)
+            
+        except Exception as e:
+            print(f&quot;Failed to convert {filename}: {e}&quot;)
+
+    # Clean up
+    word.Quit()
+    print(&quot;\nBatch conversion complete!&quot;)
+
+# --- CONFIGURATION ---
+# Replace this with the path to your folder containing PDFs
+target_folder = r&quot;./&quot;
+
+batch_convert_pdf_to_word(target_folder)
+</code></pre>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Corner radius"
+       href="/2026/corner-radius">Prev</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="Home"
+       href="/">Home</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>

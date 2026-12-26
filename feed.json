@@ -12,6 +12,13 @@
   ],
   "items" : [
     {
+      "id" : "https://ckunte.net/2026/pdf2word",
+      "url" : "https://ckunte.net/2026/pdf2word",
+      "title" : "Batch PDF to Word converter",
+      "content_text" : "Earlier this year, I had three days left in my seconded assignment, when the client said they also needed native Word files along with the PDF files. I’d spent over six months using Typst to generate PDF files, and I needed a smarter way to convert...",
+      "date_published" : "2026-12-26T23:15:00Z"
+    },
+    {
       "id" : "https://ckunte.net/2026/corner-radius",
       "url" : "https://ckunte.net/2026/corner-radius",
       "title" : "Corner radius",
@@ -24,13 +31,6 @@
       "title" : "Mount external drive on linux",
       "content_text" : "Writing this down so I don’t have to remember. Find the drive lsblk -f Look for partition (usually sda1) with FSTYPE ext4, and note its UUID. Create a mount point sudo mkdir -p /mnt/sata Mount it manually to test sudo mount /dev/sda1 /mnt/sata ls...",
       "date_published" : "2026-11-13T22:07:00Z"
-    },
-    {
-      "id" : "https://ckunte.net/2026/hk-redux",
-      "url" : "https://ckunte.net/2026/hk-redux",
-      "title" : "hk redux",
-      "content_text" : "Made up of a bunch of scripts and served from a single Makefile, hk has been my CLI tool belt for fixing everyday annoyances for over a decade. It has served me well. Recently, I refactored it (in Rust) to be a single binary app. And it’s fast. Along...",
-      "date_published" : "2026-10-26T21:44:00Z"
     }
   ]
 }
