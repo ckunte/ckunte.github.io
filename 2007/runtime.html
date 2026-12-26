@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: Improving runtime</title>
+<meta name="description" content="I noticed that there is a significant difference in analysis run times between the following...">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>Improving runtime</h1>
+<time datetime="2007-02-26T23:30:00Z">26 Feb 2007</time>
+<p>I noticed that there is a significant difference in analysis run times between the following types with the identical finite element model information when you perform analysis in <a href="http://www.abaqus.com/">ABAQUS</a>:</p>
+<ol>
+<li>Submit a CAE model for analysis; this takes 3 h to run</li>
+<li>Submit an input file to run; this takes just 20 min.</li>
+</ol>
+<p>So, here’s what you do to cut the analysis run time in ABAQUS, if you have a very large “orphan” model:</p>
+<ol>
+<li>Update CAE model database with whatever information you’d like (if any). Then, in the <em>Model</em> tree: <em>Analysis → Job Manager</em>, create a job, don’t run it, then choose <em>Write Input</em>, instead. This writes the input file in plain ASCII, to the working folder.</li>
+<li>Now close the CAE model database, and start a new CAE session. With no model, go to <em>Job Manager</em> and choose the source for the run as <em>Input file</em> (and not <em>Model</em>); Submit the analysis for run. (Make sure you define a good chunk of memory in the Analysis Input File Processor. I usually take two-thirds of the max system RAM; leave some for the OS. Also, define ABAQUS standard memory cap if you’re using <em>Standard</em> analysis method.)</li>
+</ol>
+<p><em>Data execution prevention (DEP)</em></p>
+<p>I have a hyper-threaded, dual processor Intel Xeon workstation, under my desk at work, that runs Windows 2000 Pro.; yes, we’re behind the curve. I need the beast to perform some specific tasks.</p>
+<p>I have been trying hard to stretch its guts to use all its raw power without luck. The OS refuses to show dual processors in its hardware profile, and I am confused. Either the machine is <em>actually</em> being stretched to its limits but still cannot handle the stuff I am throwing at it, or it’s being under-utilised. Either way I am seeing core dumps of my very large finite element model. I am not sure what’s happening.</p>
+<p><a href="http://en.wikipedia.org/wiki/Data_Execution_Prevention">DEP</a> (a default setting in any well patched Windows system) was the reason why ABAQUS was core-dumping my model’s stiffness matrix mid-way, and puking out python error codes. Following error gave me a clue about what was happening:</p>
+<pre><code>ERROR: Issue cannot be deleted Not all data Released
+</code></pre>
+<p>Although, a search on the topic on <a href="http://abaqus.custhelp.com/">ABAQUS support site</a> only showed that this setting was synonymous with XP and 2003, I realized that it could also be applicable to 2000. This was one of the lesser known, and generally considered good, features that was brought forward from 2000 into XP and newer versions.</p>
+<p>Solution to the problem was simple enough, according to <a href="http://support.microsoft.com/kb/875352">this KB article</a> and I changed the <code>boot.ini</code> file (in root) to append the first line under [operating systems] with this: <code>/noexecute=AlwaysOff</code>. But as this KB says:</p>
+<blockquote>
+<p>This setting does not provide any DEP coverage for any part of the system, regardless of hardware DEP support. The processor does not run in PAE mode unless the <code>/PAE</code> option is present in the <code>boot.ini</code> file. Ideally I would prefer it to be: <code>/noexecute=OptOut</code></p>
+<p>DEP is enabled by default for all processes. One can manually create a list of specific programs that do not have DEP applied by using the System dialog box in Control Panel. IT professionals can use the Application Compatibility Toolkit to “opt-out” one or more programs from DEP protection. System compatibility fixes, or shims, for DEP do take effect.</p>
+</blockquote>
+<p>But there’s no example of how I could create an opt-out for a specific program like ABAQUS. That would be helpful, especially in Windows 2000 (as its System Properties menu <a href="http://www.microsoft.com/technet/security/prodtech/windowsxp/depcnfxp.mspx">differs from newer Windows versions</a> and there’s no easy way to do this).</p>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Google Maps in English"
+       href="/2006/maps">Prev</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="Matrices in Excel"
+       href="/2007/matrices-in-excel">Next</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>
