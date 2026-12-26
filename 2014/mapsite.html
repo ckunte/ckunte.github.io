@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kunté: Map site</title>
+<meta name="description" content="I’ve been running this site under the shadow of a noindex directive for longer than four years....">
+<script src="/inc/code-math.js" integrity="sha384-Njw9Of2BFljdNcVOUWYknI0zVDSvQEf6qxU/Bsrdnd3TiefurNv83VvrlFfPi88i"></script>
+<link rel="icon" href="/inc/favicon.svg" type="image/svg+xml">
+<link type="text/css" rel="stylesheet" href="/inc/home.css">
+</head>
+<body>
+<main>
+<header>
+  <a accesskey="/" title="Home" href="/"><img alt="Chetan Kunté" class="logo" src="/inc/favicon.svg"></a>
+</header>
+<article>
+<h1>Map site</h1>
+<time datetime="2014-06-11T20:02:00Z">11 Jun 2014</time>
+<p>I’ve been running this site under the shadow of a <code>noindex</code> directive for longer than four years. If I were to change it in future, then I’d execute this script.</p>
+<pre><code>#!/usr/bin/env python
+# -*- coding: UTF-8 -*-
+&quot;&quot;&quot;
+mapsite.py
+2014-06-07: Created by ckunte.
+2014-08-28: Updated to urllib3, and beautifulsoup4.
+2015-11-13: &quot;html.parser&quot; added to soup.
+
+Requirements:
+    1. beautifulsoup4 module. (pip install beautifulsoup4 urllib3)
+    2. A file named srvclst.txt with ping servers list.
+
+&quot;&quot;&quot;
+import bs4
+import urllib3
+import xmlrpclib
+
+#--- Start edit: site details ---------------------
+# For absolute links: SITEURL = ''
+# For relative links: SITEURL = 'http://mysite.com'
+SITETITLE = &quot;ckunte.net&quot;
+SITEURL = &quot;http://ckunte.net&quot; #noslash
+SITEMAP = SITEURL + &quot;/archive&quot;
+#--- End edit. ------------------------------------
+
+def main():
+    servers = [line.strip() for line in open('srvclst.txt', 'r')]
+    http = urllib3.PoolManager()
+    html_page = http.urlopen('GET', SITEMAP, preload_content=False)
+    soup = bs4.BeautifulSoup(html_page, &quot;html.parser&quot;)
+    for link in soup.find_all('a'):
+        title = SITETITLE + &quot;: &quot; + link.contents[0]
+        url = SITEURL + link.get('href')
+        for ps in servers:
+            remoteServer = xmlrpclib.Server(ps)
+            push = remoteServer.weblogUpdates.ping(title, url)
+            print title, &quot;-&gt;&quot;, push['message']
+        pass
+    pass
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+<p>In addition, all update services may be populated in a file called <code>srvclst.txt</code>, e.g.,</p>
+<pre><code>http://rpc.pingomatic.com/RPC2
+http://blogsearch.google.com/ping/RPC2
+</code></pre>
+
+</article>
+
+<footer>
+  <span>
+    &lsaquo;
+    <a accesskey="j"
+       title="Tow"
+       href="/2013/tow">Prev</a>
+  </span>
+  <span>
+    <a accesskey="k"
+       title="OS X on USB drive"
+       href="/2014/extvol">Next</a>
+    &rsaquo;
+  </span>
+</footer>
+</main>
+</body>
+</html>
